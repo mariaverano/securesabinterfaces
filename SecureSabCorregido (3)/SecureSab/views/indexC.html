@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlalXk/w/C4l5/b2z5x5t5+P5o3+p2/A6t2Z5Q3O1m6Q2b3j4O2r3a4C5D6S7/8N2f4R5Z6P7E8T9I0=" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Ruta corregida al CSS -->
+  <link rel="stylesheet" href="../css/estilosC.css" />
+  <title>Coordinador</title>
+</head>
+
+
+  <nav class="navbar">
+
+    <div class="user-info">
+       <div class="header-right">
+        <div class="user-menu" id="userMenuBtn" role="button" aria-haspopup="true" aria-expanded="false">
+          <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Foto de perfil del usuario" class="user-photo" />
+          <span class="user-name">JC</span> </div>
+        <div class="user-dropdown" id="userDropdown">
+          <ul role="menu">
+          
+            <li role="menuitem" id="logoutBtn">Cerrar Sesión</li>
+            <script src="logout.js"></script>
+
+          </ul>
+        </div>
+    </div>
+  </nav>
+
+<body>
+
+  <button id="toggleMenuBtn" class="menu-toggle" aria-controls="sidebar" aria-expanded="false" title="Alternar menú lateral">☰</button>
+
+  <aside class="sidebar" id="sidebar">
+    <h2 class="sidebar-title">Bienvenido</h2>
+    <h2 class="sidebar-title">Coordinador</h2>
+    <div class="hola"></div>
+
+    <nav aria-label="Menú Principal de la Aplicación">
+      <ul id="menu">
+        <li class="active" data-section="inicio">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          Inicio
+        </li>
+        <li data-section="registrar-ficha">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-plus"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+          Registrar Ficha
+        </li>
+        <li data-section="consultar-ficha">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Consultar Ficha
+        </li>
+        <li data-section="registrar-aprendiz">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user-plus"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+          Registrar Aprendiz
+        </li>
+        <li data-section="consultar-aprendiz">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-users"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Consultar Aprendiz
+        </li>
+        <li data-section="asistencia-ambiente">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-square"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          Asistencia Ambiente
+        </li>
+        <li data-section="asistencia-sede">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-briefcase"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          Asistencia Sede
+        </li>
+        <li data-section="generar-reporte">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Generar Reporte
+        </li>
+        <li data-section="perfil">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          Mi Perfil
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main-content main-content-wrapper">
+    <section id="inicio-section" class="content-section active-section" aria-labelledby="inicio-heading">
+      <h2 id="inicio-heading">Dashboard de Coordinación</h2>
+      <div class="dashboard-cards">
+        <div class="card">
+          <h3>Total Fichas</h3>
+          <p class="card-number" id="totalFichas">0</p>
+        </div>
+        <div class="card">
+          <h3>Total Aprendices</h3>
+          <p class="card-number" id="totalAprendices">0</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="registrar-ficha-section" class="content-section" aria-labelledby="registrar-ficha-heading">
+      <h2 id="registrar-ficha-heading">Registrar Ficha</h2>
+      <form id="form-registro-ficha">
+        <div class="form-group">
+          <label for="numeroFicha">Número de Ficha:</label>
+          <input type="text" id="numeroFicha" name="numeroFicha" placeholder="Ej: 2670767" required>
+        </div>
+        <div class="form-group">
+          <label for="programaFormacion">Programa de Formación:</label>
+          <select id="programaFormacion" name="programaFormacion" required>
+            <option value="">-- Seleccione un Programa --</option>
+            <option value="Ingenieria I">Ingenieria I</option>
+            <option value="Arquitectura I">Arquitectura I</option>
+            <option value="base de datos">base de datos</option>
+            <option value="Algoritmos I">Algoritmos I</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="jornadaFicha">Jornada:</label>
+          <select id="jornadaFicha" name="jornadaFicha" required>
+            <option value="">-- Seleccione la Jornada --</option>
+            <option value="diurna">diurna</option>
+            <option value="tarde">tarde</option>
+            <option value="nocturna">nocturna</option>
+            <option value="mixta">mixta</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="coordinacionFicha">Coordinación:</label>
+          <select id="coordinacionFicha" name="coordinacionFicha" required>
+            <option value="">-- Seleccione una Coordinación --</option>
+            <option value="ADSO">ADSO</option>
+            <option value="Contabilidad">Contabilidad</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="instructorFicha">Instructor Asignado:</label>
+          <input type="text" id="instructorFicha" name="instructorFicha" placeholder="Ej: Juan Pérez" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary-btn"><i class="fas fa-plus"></i> Registrar Ficha</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="consultar-ficha-section" class="content-section" aria-labelledby="consultar-ficha-heading">
+      <h2 id="consultar-ficha-heading">Consultar Fichas</h2>
+      <div class="filters">
+        <div class="form-group">
+          <label for="consultarFichaNumero">Filtrar por Número de Ficha:</label>
+          <select id="consultarFichaNumero" name="fichaNumero">
+            <option value="all">Todas las Fichas</option>
+            </select>
+        </div>
+        <div class="form-group">
+          <label for="consultarFichaJornada">Filtrar por Jornada:</label>
+          <select id="consultarFichaJornada" name="jornada">
+            <option value="all">Todas las Jornadas</option>
+            <option value="diurna">diurna</option>
+            <option value="tarde">tarde</option>
+            <option value="nocturna">nocturna</option>
+            <option value="mixta">mixta</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Número Ficha</th>
+              <th>Programa</th>
+              <th>Jornada</th>
+              <th>Coordinación</th>
+              <th>Instructor</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="consultarFichaTabla">
+            </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="registrar-aprendiz-section" class="content-section" aria-labelledby="registrar-aprendiz-heading">
+      <h2 id="registrar-aprendiz-heading">Registrar Aprendiz</h2>
+      <form id="form-registro-aprendiz">
+        <div class="form-group">
+          <label for="aprendizDocumento">Número de Documento:</label>
+          <input type="text" id="aprendizDocumento" name="documento" placeholder="Ej: 1000123456" required>
+        </div>
+        <div class="form-group">
+          <label for="aprendizNombre">Nombre Completo:</label>
+          <input type="text" id="aprendizNombre" name="nombre" placeholder="Ej: Juan David Pérez" required>
+        </div>
+        <div class="form-group">
+          <label for="aprendizEmail">Correo Electrónico:</label>
+          <input type="email" id="aprendizEmail" name="email" placeholder="Ej: juan.perez@sena.edu.co" required>
+        </div>
+        <div class="form-group">
+          <label for="aprendizTelefono">Número de Teléfono:</label>
+          <input type="tel" id="aprendizTelefono" name="telefono" placeholder="Ej: 3001234567" required>
+        </div>
+        <div class="form-group">
+          <label for="aprendizFicha">Ficha Asociada:</label>
+          <select id="aprendizFicha" name="ficha" required>
+            <option value="">-- Seleccione una Ficha --</option>
+            </select>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary-btn"><i class="fas fa-user-plus"></i> Registrar Aprendiz</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="consultar-aprendiz-section" class="content-section" aria-labelledby="consultar-aprendiz-heading">
+      <h2 id="consultar-aprendiz-heading">Consultar Aprendices</h2>
+      <div class="filters">
+        <div class="form-group">
+          <label for="consultarAprendizFicha">Filtrar por Ficha:</label>
+          <select id="consultarAprendizFicha" name="ficha">
+            <option value="all">Todas las Fichas</option>
+            </select>
+        </div>
+        <div class="form-group">
+          <label for="consultarAprendizDocumento">Filtrar por Documento o Nombre:</label>
+          <input type="text" id="consultarAprendizDocumento" name="documentoNombre" placeholder="Buscar por documento o nombre">
+        </div>
+        <div class="form-group">
+          <label for="consultarAprendizJornada">Filtrar por Jornada:</label>
+          <select id="consultarAprendizJornada" name="jornada">
+              <option value="all">Todas las Jornadas</option>
+              <option value="diurna">diurna</option>
+              <option value="tarde">tarde</option>
+              <option value="nocturna">nocturna</option>
+              <option value="mixta">mixta</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th>Nombre Completo</th>
+              <th>Email</th>
+              <th>Teléfono</th>
+              <th>Ficha Asociada</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="consultarAprendizTabla">
+            </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="asistencia-ambiente-section" class="content-section" aria-labelledby="asistencia-ambiente-heading">
+      <h2 id="asistencia-ambiente-heading">Asistencia en Ambiente</h2>
+      <div class="filters">
+        <div class="form-group">
+          <label for="asistenciaAmbienteFicha">Filtrar por Ficha:</label>
+          <select id="asistenciaAmbienteFicha" name="ficha">
+            <option value="all">Todas las Fichas</option>
+            </select>
+        </div>
+        <div class="form-group">
+          <label for="asistenciaAmbienteDocumento">Filtrar por Documento/Nombre:</label>
+          <input type="text" id="asistenciaAmbienteDocumento" name="documento" placeholder="Buscar por documento o nombre">
+        </div>
+        <div class="form-group date-range-group">
+          <label for="asistenciaAmbienteFechaInicio">Fecha Inicio:</label>
+          <input type="date" id="asistenciaAmbienteFechaInicio" name="fechaInicio">
+        </div>
+        <div class="form-group date-range-group">
+          <label for="asistenciaAmbienteFechaFin">Fecha Fin:</label>
+          <input type="date" id="asistenciaAmbienteFechaFin" name="fechaFin">
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th>Nombre Aprendiz</th>
+              <th>Ficha</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="asistenciaAmbienteTabla">
+            </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="asistencia-sede-section" class="content-section" aria-labelledby="asistencia-sede-heading">
+      <h2 id="asistencia-sede-heading">Asistencia en Sede</h2>
+      <div class="filters">
+        <div class="form-group">
+          <label for="asistenciaSedeFicha">Filtrar por Ficha:</label>
+          <select id="asistenciaSedeFicha" name="ficha">
+            <option value="all">Todas las Fichas</option>
+            </select>
+        </div>
+        <div class="form-group">
+          <label for="asistenciaSedeDocumento">Filtrar por Documento/Nombre:</label>
+          <input type="text" id="asistenciaSedeDocumento" name="documento" placeholder="Buscar por documento o nombre">
+        </div>
+        <div class="form-group date-range-group">
+          <label for="asistenciaSedeFechaInicio">Fecha Inicio:</label>
+          <input type="date" id="asistenciaSedeFechaInicio" name="fechaInicio">
+        </div>
+        <div class="form-group date-range-group">
+          <label for="asistenciaSedeFechaFin">Fecha Fin:</label>
+          <input type="date" id="asistenciaSedeFechaFin" name="fechaFin">
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th>Nombre Aprendiz</th>
+              <th>Ficha</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="asistenciaSedeTabla">
+            </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="generar-reporte-section" class="content-section" aria-labelledby="generar-reporte-heading">
+      <h2 id="generar-reporte-heading">Generar Reportes</h2>
+      <form id="form-generar-reporte">
+        <div class="form-group">
+          <label for="reporteTipo">Tipo de Reporte:</label>
+          <select id="reporteTipo" name="reporteTipo" required>
+            <option value="">-- Seleccione un tipo --</option>
+            <option value="fichas">Todas las Fichas</option>
+            <option value="aprendices">Todos los Aprendices</option>
+            <option value="asistencias">Asistencias (General)</option>
+            <option value="asistencias-ambiente">Asistencias en Ambiente</option>
+            <option value="asistencias-sede">Asistencias en Sede</option>
+            <option value="ficha">Aprendices por Ficha Específica</option>
+          </select>
+        </div>
+        <div class="date-range-container">
+          <div class="form-group" style="display:none;">
+            <label for="reporteFechaInicio">Fecha Inicio:</label>
+            <input type="date" id="reporteFechaInicio" name="fechaInicio">
+          </div>
+          <div class="form-group" style="display:none;">
+            <label for="reporteFechaFin">Fecha Fin:</label>
+            <input type="date" id="reporteFechaFin" name="fechaFin">
+          </div>
+        </div>
+        <div class="form-group" id="reporteFichaGroup" style="display:none;">
+          <label for="reporteFicha">Número de Ficha (si aplica):</label>
+          <select id="reporteFicha" name="ficha">
+            <option value="">-- Seleccione una Ficha --</option>
+            </select>
+        </div>
+        <div class="form-actions">
+  <button type="button" class="btn primary-btn" onclick="descargarReporteError()">
+    <i class="fas fa-download"></i> Descargar Reporte
+  </button>
+</div>
+      </form>
+    </section>
+
+   <section id="perfil-section" class="content-section" aria-labelledby="perfil-heading">
+  <h2 id="perfil-heading">Mi Perfil</h2>
+  <div class="profile-details">
+    <div class="profile-info-group">
+      <p><strong>Nombre Completo:</strong> <span id="miPerfilNombre"></span></p>
+      <p><strong>Correo Electrónico:</strong> <span id="miPerfilEmail"></span></p>
+    </div>
+    <div class="profile-info-group">
+      <p><strong>Rol:</strong> <span id="miPerfilRol"></span></p>
+      <p><strong>Ficha:</strong> <span id="miPerfilFicha"></span></p>
+    </div>
+  </div>
+  <div class="profile-actions">
+    <button class="btn primary-btn" id="miPerfilEditarBtn">Editar Perfil</button>
+  </div>
+</section>
+
+  </main>
+
+ <script src="../js/logicaC.js"></script>
+</body>
+</html>

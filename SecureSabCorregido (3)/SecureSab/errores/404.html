@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error 404 - Página no encontrada</title>
+    <style>
+        /* Estilos específicos para la página de error 404/500 */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f2f4f6; /* Color de fondo suave */
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .error-container {
+            background-color: #FFFFFF;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1); /* Usar la variable --shadow-color si está disponible globalmente */
+            max-width: 550px;
+            width: 100%;
+        }
+
+        .error-container h1 {
+            font-size: 6em; /* Número de error grande */
+            color: #E74C3C; /* Rojo de alerta, usar --red-alert si está disponible */
+            margin-bottom: 10px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .error-container h2 {
+            font-size: 2.2em;
+            color: #333; /* Color de texto oscuro, usar --text-dark si está disponible */
+            margin-bottom: 20px;
+        }
+
+        .error-container p {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .btn-error {
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 1em;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px; /* Usar --border-radius-base si está disponible */
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            border: none;
+            background-color: #006400; /* Verde principal, usar --main-green si está disponible */
+            color: white;
+        }
+
+        .btn-error:hover {
+            background-color: #004d00; /* Verde más oscuro al hover, o --light-green */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .error-container {
+                padding: 25px;
+                max-width: 90%;
+            }
+            .error-container h1 {
+                font-size: 4em;
+            }
+            .error-container h2 {
+                font-size: 1.6em;
+            }
+            .error-container p {
+                font-size: 0.95em;
+            }
+            .btn-error {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <h1>404</h1>
+        <h2>Página No Encontrada</h2>
+        <p>Lo sentimos, la página que estás buscando no existe PAGINA EN DESARROLLO :( ).</p>
+        <a href="/" class="btn-error">Volver a la página principal</a>
+    </div>
+</body>
+</html>

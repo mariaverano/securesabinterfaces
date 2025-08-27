@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Librería externa Select2 -->
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlalXk/w/C4l5/b2z5x5t5+P5o3+p2/A6t2Z5Q3O1m6Q2b3j4O2r3a4C5D6S7/8N2f4R5Z6P7E8T9I0=" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Ruta corregida al CSS -->
+  <link rel="stylesheet" href="../css/estilosA.css" />
+  <title>Aprendiz</title>
+<body>
+
+  <button id="toggleMenuBtn" class="menu-toggle" aria-controls="sidebar" aria-expanded="false" title="Alternar menú lateral">☰</button>
+
+  <aside class="sidebar" id="sidebar">
+    
+    <h2 class="sidebar-title">Bienvenido</h2>
+    <h2 class="sidebar-title">Aprendiz</h2>
+    <div class="hola"></div>
+
+    <nav aria-label="Menú Principal de la Aplicación">
+  <ul id="menu">
+    <li class="active" data-section="asistencia">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-calendar">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+      <span>Consulta Asistencia</span>
+    </li>
+
+    <li data-section="radicar-solicitud">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+      </svg>
+      <span>Radicar Justificación</span>
+    </li>
+
+    <li data-section="historial-justificaciones">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16 14"></polyline>
+      </svg>
+      <span>Estado Justificación</span>
+    </li>
+
+    <li data-section="perfil">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span>Mi Perfil</span>
+    </li>
+  </ul>
+</nav>
+
+    
+    <div class="sidebar-footer">
+    <div class="sidebar-logo">
+      <span class="logo-text">secure</span>
+      <span class="logo-highlight">Sab</span>
+    </div>
+  </div>
+</div>
+  </aside>
+
+  <main class="main-content-wrapper">
+    <header class="barra-superior">
+      <div class="header-right">
+        <div class="user-menu" id="userMenuBtn" role="button" aria-haspopup="true" aria-expanded="false">
+          <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Foto de perfil del usuario" class="user-photo" />
+          <span class="user-name">JC</span> </div>
+        <div class="user-dropdown" id="userDropdown">
+          <ul role="menu">
+          
+            <li role="menuitem" id="logoutBtn">Cerrar Sesión</li>
+            <script src="logout.js"></script>
+
+          </ul>
+        </div>
+      </div>
+    </header>
+
+
+  
+
+    <section class="content-sections-container">
+
+      <section id="asistencia-section" class="content-section active-section" aria-labelledby="asistencia-heading">
+        <h2 id="asistencia-heading">Consulta de Asistencia</h2>
+        <div class="filter-controls">
+          <div class="filter-group">
+            <label for="nombreCompetencia">Nombre Competencia:</label>
+            <input type="text" id="nombreCompetencia" placeholder="Ej. Desarrollo Web" aria-label="Nombre de la competencia" />
+          </div>
+          <div class="filter-group">
+            <label for="fechaAsistencia">Fecha:</label>
+            <input type="date" id="fechaAsistencia" aria-label="Fecha de asistencia" />
+          </div>
+          <button class="btn primary-btn" id="aplicarFiltroBtn">Aplicar Filtro</button>
+        </div>
+
+        <div class="table-container" role="region" aria-labelledby="asistencia-table-caption">
+          <table id="asistenciaTable">
+            <caption id="asistencia-table-caption" class="sr-only">Tabla de Asistencia del Aprendiz</caption>
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Competencia</th>
+                <th scope="col">Instructor</th> <!-- Columna añadida -->
+                <th scope="col">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+     <section id="radicar-solicitud-section" class="content-section" aria-labelledby="radicar-solicitud-heading">
+  <h2 id="radicar-solicitud-heading">Radicar Solicitud</h2>
+  <form id="solicitudForm" class="form-container">
+    <div class="form-row">
+      <div class="form-group flex-item">
+        <label for="documentoIdentidad">Documento de Identidad:</label>
+        <input type="text" id="documentoIdentidad" name="documentoIdentidad" placeholder="Ej: 123456789" required aria-label="Documento de identidad">
+      </div>
+      <div class="form-group flex-item">
+        <label for="fechaSolicitud">Fecha de Solicitud:</label>
+        <input type="date" id="fechaSolicitud" name="fechaSolicitud" required aria-label="Fecha en que se radica la solicitud">
+      </div>
+      <div class="form-group flex-item">
+        <label for="fechaInasistencia">Fecha que Inasistió:</label>
+        <input type="date" id="fechaInasistencia" name="fechaInasistencia" required aria-label="Fecha en que ocurrió la inasistencia">
+      </div>
+    </div>
+
+    <div class="form-group flex-item">
+      <label for="descripcionSolicitud">Descripción / Motivo:</label>
+      <select id="descripcionSolicitud" name="descripcionSolicitud" required aria-label="Seleccione el motivo de su solicitud" onchange="mostrarOtrasJustificaciones()">
+        <option value="">Seleccione un motivo</option>
+        <option value="Cita Médica">Cita Médica</option>
+        <option value="Entrevista Laboral">Entrevista Laboral</option>
+        <option value="Diligencia Personal">Diligencia Personal</option>
+        <option value="Fuerza Mayor">Fuerza Mayor</option>
+        <option value="Otras">Otras (especifique)</option>
+      </select>
+    </div>
+
+    <div class="form-group flex-item" id="otrasJustificacionesGroup" style="display: none;">
+      <label for="otrasJustificaciones">Especifique su justificación:</label>
+      <textarea id="otrasJustificaciones" name="otrasJustificaciones" rows="4" placeholder="Describa detalladamente su justificación..." aria-label="Describa su justificación"></textarea>
+    </div>
+
+    <div class="form-group flex-item">
+      <label for="competenciaJustificacion">Competencia:</label>
+      <select id="competenciaJustificacion" name="competenciaJustificacion[]" multiple="multiple" aria-label="Seleccione una o más competencias">
+        <option value="Ingeneria I">Ingeneria I</option>
+        <option value="Arquitectura I">Arquitectura I</option>
+        <option value="Algoritmos I">Algoritmos I</option>
+        <option value="Base De Datos">Base De Datos</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="evidencia">Adjuntar Evidencia (Obligatorio):</label>
+      <input type="file" id="evidencia" name="evidencia" accept=".pdf, .doc, .docx, .jpg, .png" aria-label="Adjuntar archivo de evidencia">
+      <small>Formato permitido: PDF.</small>
+    </div>
+
+    <button type="submit" class="btn primary-btn">Enviar Solicitud</button>
+  </form>
+</section>
+
+<section id="historial-justificaciones-section" class="content-section" aria-labelledby="historial-heading">
+  <h2 id="historial-heading">Historial de Justificaciones</h2>
+
+  <div class="filter-controls">
+    <div class="form-group flex-item">
+      <label for="historialCompetencia">Filtrar por Competencia:</label>
+      <input type="text" id="historialCompetencia" placeholder="Ej: Desarrollo Frontend">
+    </div>
+    <div class="form-group flex-item">
+      <label for="historialFecha">Filtrar por Fecha (YYYY-MM-DD):</label>
+      <input type="date" id="historialFecha">
+    </div>
+    <button class="btn primary-btn" id="aplicarFiltroHistorialBtn">Aplicar Filtro</button>
+  </div>
+
+  <div class="table-responsive">
+    <table id="historialJustificacionesTable">
+      <caption id="historial-justificaciones-table-caption" class="sr-only">Tabla de Historial de Justificaciones</caption>
+      <thead>
+        <tr>
+          <th scope="col">Fecha Solicitud</th>
+          <th scope="col">Fecha Inasistencia</th>
+          <th scope="col">Competencia</th>
+          <th scope="col">Motivo</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Evidencia</th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+
+     <section id="perfil-section" class="content-section" aria-labelledby="perfil-heading">
+  <h2 id="perfil-heading">Mi Perfil</h2>
+  <div class="profile-details">
+    <div class="profile-info-group">
+      <p><strong>Nombre Completo:</strong> <span id="miPerfilNombre"></span></p>
+      <p><strong>Correo Electrónico:</strong> <span id="miPerfilEmail"></span></p>
+    </div>
+    <div class="profile-info-group">
+      <p><strong>Rol:</strong> <span id="miPerfilRol"></span></p>
+      <p><strong>Ficha:</strong> <span id="miPerfilFicha"></span></p>
+    </div>
+  </div>
+  <div class="profile-actions">
+    <button class="btn primary-btn" id="miPerfilEditarBtn">Editar Perfil</button>
+  </div>
+</section>
+
+    <script src="../js/logicaA.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+
+</body>
+</html>

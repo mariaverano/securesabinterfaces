@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlalXk/w/C4l5/b2z5x5t5+P5o3+p2/A6t2Z5Q3O1m6Q2b3j4O2r3a4C5D6S7/8N2f4R5Z6P7E8T9I0=" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Ruta corregida al CSS -->
+  <link rel="stylesheet" href="../css/estilosV.css" />
+  <title>Vigilante</title>
+</head>
+<body>
+
+  <button id="toggleMenuBtn" class="menu-toggle" aria-controls="sidebar" aria-expanded="false" title="Alternar menú lateral">☰</button>
+
+  <aside class="sidebar" id="sidebar">
+    <h2 class="sidebar-title">Bienvenido</h2>
+    <h2 class="sidebar-title">Vigilante</h2>
+    <div class="hola"></div>
+
+    <nav aria-label="Menú Principal de la Aplicación">
+  <ul id="menu">
+    <li class="active" data-section="consultar-invitados">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <span>Consultar Invitados</span>
+    </li>
+
+    <li data-section="registrar-invitados">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user-plus">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="8.5" cy="7" r="4"></circle>
+        <line x1="20" y1="8" x2="20" y2="14"></line>
+        <line x1="23" y1="11" x2="17" y2="11"></line>
+      </svg>
+      <span>Registrar Invitados</span>
+    </li>
+
+    <li data-section="autorizar-usuarios">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit-2">
+        <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+      </svg>
+      <span>Registro Manual</span>
+    </li>
+
+    <li data-section="historial-manual">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-list">
+        <line x1="8" y1="6" x2="21" y2="6"></line>
+        <line x1="8" y1="12" x2="21" y2="12"></line>
+        <line x1="8" y1="18" x2="21" y2="18"></line>
+        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+      </svg>
+      <span>Historial Registros</span>
+    </li>
+
+    <li data-section="perfil">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span>Mi Perfil</span>
+    </li>
+  </ul>
+</nav>
+    
+    <div class="sidebar-footer">
+    <div class="sidebar-logo">
+      <span class="logo-text">secure</span>
+      <span class="logo-highlight">Sab</span>
+    </div>
+  </div>
+</div>
+  </aside>
+
+  <main class="main-content-wrapper">
+    <header class="barra-superior">
+      <div class="header-right">
+        <div class="user-menu" id="userMenuBtn" role="button" aria-haspopup="true" aria-expanded="false">
+          <img src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png" alt="Foto de perfil del usuario" class="user-photo" />
+          <span class="user-name">JC</span> </div>
+        <div class="user-dropdown" id="userDropdown">
+          <ul role="menu">
+          
+            <li role="menuitem" id="logoutBtn">Cerrar Sesión</li>
+           <script src="../js/logicaV.js"></script>
+
+
+          </ul>
+        </div>
+      </div>
+    </header>
+
+
+  
+
+    <section class="content-sections-container">
+
+      <section id="consultar-invitados-section" class="content-section active-section" aria-labelledby="consultar-invitados-heading">
+        <h2 id="consultar-invitados-heading">Consulta de Invitados</h2>
+        <div class="filter-controls">
+          <div class="filter-group">
+            <label for="consultarInvitadosNombre">Nombre del Invitado:</label>
+            <input type="text" id="consultarInvitadosNombre" placeholder="Ej. Juan Pérez" aria-label="Nombre del Invitado" />
+          </div>
+          <div class="filter-group">
+            <label for="consultarInvitadosDocumento">Documento del Invitado:</label>
+            <input type="text" id="consultarInvitadosDocumento" placeholder="Ej. 123456789" aria-label="Documento del Invitado" />
+          </div>
+          <div class="filter-group">
+            <label for="consultarInvitadosFecha">Fecha de Visita:</label>
+            <input type="date" id="consultarInvitadosFecha" aria-label="Fecha de Visita" />
+          </div>
+          <button class="btn primary-btn" id="consultarInvitadosAplicarFiltroBtn">Aplicar Filtro</button>
+        </div>
+
+        <div class="table-container" role="region" aria-labelledby="consultarInvitadosTabla-caption">
+          <table id="consultarInvitadosTabla">
+            <caption id="consultarInvitadosTabla-caption" class="sr-only">Tabla de Consulta de Invitados</caption>
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Documento</th>
+                <th scope="col">Persona Visitada</th>
+                <th scope="col">Motivo</th>
+                <th scope="col">Hora Entrada</th>
+                <th scope="col">Hora Salida</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="registrar-invitados-section" class="content-section" aria-labelledby="registrar-invitados-heading">
+        <h2 id="registrar-invitados-heading"><i class="fas fa-user-plus"></i> Registrar Nuevo Invitado</h2>
+        
+        <form id="form-registro" class="form-container">
+          <div class="form-row">
+            <div class="form-group flex-item">
+              <label for="nombre"><i class="fas fa-user"></i> Nombre Completo:</label>
+              <input type="text" id="nombre" name="nombreCompleto" placeholder="Ej: Juan Pérez" required aria-label="Nombre completo del invitado">
+            </div>
+            
+            <div class="form-group flex-item">
+              <label for="tipo-documento"><i class="fas fa-id-card"></i> Tipo Documento:</label>
+              <select id="tipo-documento" name="tipoDocumento" required aria-label="Tipo de documento del invitado">
+                <option value="">Seleccione...</option>
+                <option value="CC">Cédula de Ciudadanía</option>
+                <option value="CE">Cédula de Extranjería</option>
+                <option value="TI">Tarjeta de Identidad</option>
+                <option value="PA">Pasaporte</option>
+                <option value="NIT">NIT</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group flex-item">
+              <label for="documento"><i class="fas fa-id-card-alt"></i> Número Documento:</label>
+              <input type="text" id="documento" name="numeroDocumento" placeholder="Ej: 123456789" required aria-label="Número de documento del invitado">
+            </div>
+            
+            <div class="form-group flex-item">
+              <label for="fecha-visita"><i class="far fa-calendar-alt"></i> Fecha y Hora de Visita:</label>
+              <input type="datetime-local" id="fecha-visita" name="fechaVisita" required aria-label="Fecha y hora de la visita">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="motivo"><i class="fas fa-comment-alt"></i> Motivo Visita:</label>
+            <select id="motivo" name="motivoVisita" required aria-label="Motivo de la visita">
+              <option value="">Seleccione...</option>
+              <option value="Reunión">Reunión</option>
+              <option value="Entrega de Documentos">Entrega de Documentos</option>
+              <option value="Capacitación">Capacitación</option>
+              <option value="Visita Técnica">Visita Técnica</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          
+          <div class="form-group" id="detalle-motivo-group" style="display:none;">
+            <label for="detalle-motivo"><i class="fas fa-align-left"></i> Detalle del Motivo:</label>
+            <textarea id="detalle-motivo" name="detalleMotivo" rows="3" placeholder="Especifique el motivo..."></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="observaciones"><i class="fas fa-sticky-note"></i> Observaciones:</label>
+            <textarea id="observaciones" name="observaciones" rows="2" placeholder="Comentarios adicionales..."></textarea>
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn primary-btn">
+              <i class="fas fa-save"></i> Registrar Invitado
+            </button>
+            <button type="reset" class="btn">
+              <i class="fas fa-trash"></i> Limpiar
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="autorizar-usuarios-section" class="content-section" aria-labelledby="autorizar-usuarios-heading">
+        <h2 id="autorizar-usuarios-heading"><i class="fas fa-fingerprint"></i> Registro Manual de Ingreso/Salida</h2>
+        <form id="registroManualForm" class="form-container">
+          <div class="form-row">
+            <div class="form-group flex-item">
+              <label for="regManDocumento"><i class="fas fa-id-card-alt"></i> Número de Documento:</label>
+              <input type="text" id="regManDocumento" name="documento" placeholder="Ej: 987654321" required aria-label="Número de documento del usuario/invitado">
+            </div>
+            <div class="form-group flex-item">
+              <label for="regManNombreCompleto"><i class="fas fa-user"></i> Nombre Completo:</label>
+              <input type="text" id="regManNombreCompleto" name="nombreCompleto" placeholder="Ej: Ana Gómez" required aria-label="Nombre completo del usuario/invitado">
+            </div>
+            <div class="form-group flex-item">
+              <label for="regManTipoMovimiento"><i class="fas fa-exchange-alt"></i> Tipo de Movimiento:</label>
+              <select id="regManTipoMovimiento" name="tipoMovimiento" required aria-label="Tipo de movimiento (ingreso o salida)">
+                <option value="">Seleccione...</option>
+                <option value="Ingreso">Ingreso</option>
+                <option value="Salida">Salida</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-item">
+              <label for="regManFecha"><i class="far fa-calendar-alt"></i> Fecha:</label>
+              <input type="date" id="regManFecha" name="fecha" required aria-label="Fecha del registro">
+            </div>
+            <div class="form-group flex-item">
+              <label for="regManHora"><i class="far fa-clock"></i> Hora:</label>
+              <input type="time" id="regManHora" name="hora" required aria-label="Hora del registro">
+            </div>
+            <div class="form-group flex-item">
+              <label for="regManMotivo"><i class="fas fa-info-circle"></i> Motivo (Falla Huella, etc.):</label>
+              <input type="text" id="regManMotivo" name="motivo" placeholder="Ej: Falla en lector de huella" aria-label="Motivo del registro manual">
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn primary-btn"><i class="fas fa-clipboard-check"></i> Registrar Movimiento</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="historial-manual-section" class="content-section" aria-labelledby="historial-manual-heading">
+        <h2 id="historial-manual-heading"><i class="fas fa-history"></i> Historial de Registros Manuales</h2>
+        <div class="filter-controls">
+          <div class="form-group flex-item">
+            <label for="historialRegManDocumento">Filtrar por Documento:</label>
+            <input type="text" id="historialRegManDocumento" placeholder="Ej: 987654321">
+          </div>
+          <div class="form-group flex-item">
+            <label for="historialRegManFecha">Filtrar por Fecha:</label>
+            <input type="date" id="historialRegManFecha">
+          </div>
+          <button class="btn primary-btn" id="historialRegManAplicarFiltroBtn">Aplicar Filtro</button>
+        </div>
+
+        <div class="table-responsive">
+          <table id="historialRegistroManualTabla">
+            <caption id="historialRegistroManualTabla-caption" class="sr-only">Tabla de Historial de Registros Manuales de Ingreso/Salida</caption>
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Hora</th>
+                <th scope="col">Documento</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Tipo de Movimiento</th>
+                <th scope="col">Motivo</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+     <section id="perfil-section" class="content-section" aria-labelledby="perfil-heading">
+  <h2 id="perfil-heading">Mi Perfil</h2>
+  <div class="profile-details">
+    <div class="profile-info-group">
+      <p><strong>Nombre Completo:</strong> <span id="miPerfilNombre"></span></p>
+      <p><strong>Correo Electrónico:</strong> <span id="miPerfilEmail"></span></p>
+    </div>
+    <div class="profile-info-group">
+      <p><strong>Rol:</strong> <span id="miPerfilRol"></span></p>
+      <p><strong>Ficha:</strong> <span id="miPerfilFicha"></span></p>
+    </div>
+  </div>
+  <div class="profile-actions">
+    <button class="btn primary-btn" id="miPerfilEditarBtn">Editar Perfil</button>
+  </div>
+</section>
+
+    </section> 
+  </main> <script src="logicaV.js"></script>
+
+</body>
+</html>
